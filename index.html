@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I Love You Robsi ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* === Full Screen Photo === */
+        .photo-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* === Dark Overlay === */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* === Canvas for Animation === */
+        #animationCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* === Content Layer === */
+        .content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* === Big Heart === */
+        .big-heart {
+            position: relative;
+            width: 140px;
+            height: 130px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(255, 51, 102, 0.9));
+        }
+
+        .big-heart::before,
+        .big-heart::after {
+            position: absolute;
+            content: '';
+            left: 70px;
+            top: 0;
+            width: 70px;
+            height: 110px;
+            background: linear-gradient(135deg, #ff3366, #ff6699);
+            border-radius: 70px 70px 0 0;
+            transform-origin: bottom center;
+        }
+
+        .big-heart::before {
+            transform: rotate(-45deg);
+            left: 0;
+        }
+
+        .big-heart::after {
+            transform: rotate(45deg);
+            left: 70px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.25); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.25); }
+            56% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* === Glowing Text === */
+        h1 {
+            color: #fff;
+            font-size: 60px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff3366, 0 0 40px #ff3366, 0 0 80px #ff3366;
+            animation: glowText 2s ease-in-out infinite alternate;
+            margin-bottom: 5px;
+        }
+
+        @keyframes glowText {
+            0% { text-shadow: 0 0 20px #ff3366, 0 0 40px #ff3366; }
+            100% { text-shadow: 0 0 40px #ff6699, 0 0 80px #ff6699, 0 0 120px #ff3366; }
+        }
+
+        h2 {
+            color: #ff99bb;
+            font-size: 34px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.6);
+            animation: bounceText 2s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes bounceText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* === Music Player === */
+        .music-player {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { border-color: rgba(255, 51, 102, 0.3); box-shadow: 0 0 15px rgba(255, 51, 102, 0.2); }
+            100% { border-color: rgba(255, 102, 153, 0.6); box-shadow: 0 0 40px rgba(255, 51, 102, 0.5); }
+        }
+
+        .music-player audio {
+            width: 300px;
+            height: 40px;
+            outline: none;
+        }
+
+        .music-player audio::-webkit-media-controls-panel {
+            background: rgba(30, 30, 30, 0.9);
+        }
+
+        /* === Bottom Quote === */
+        .quote {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            font-style: italic;
+            animation: fadeQuote 3s ease-in-out infinite alternate;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeQuote {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* === Floating Hearts === */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .small-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp 4s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 38px; }
+            h2 { font-size: 22px; }
+            .music-player audio { width: 210px; }
+            .big-heart { width: 100px; height: 90px; margin-bottom: 10px; }
+            .big-heart::before, .big-heart::after { width: 50px; height: 80px; left: 50px; }
+            .big-heart::before { left: 0; }
+            .big-heart::after { left: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Full Screen Photo -->
+    <div class="photo-container">
+        <img src="robsi.jpg" alt="Robsi">
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Canvas for Stick Figure Animation -->
+    <canvas id="animationCanvas"></canvas>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="big-heart"></div>
+
+        <h1>I Love You</h1>
+        <h2>Robsi ❤️</h2>
+
+        <div class="music-player">
+            <audio controls autoplay loop>
+                <source src="song.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+
+        <div class="quote">💕 "I choose you. And I'll choose you over and over." 💕</div>
+    </div>
+
+    <!-- Floating Hearts Container -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <script>
+        // ==========================================
+        // STICK FIGURE ANIMATION ON CANVAS
+        // ==========================================
+        const canvas = document.getElementById('animationCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let canvasW, canvasH;
+
+        function resizeCanvas() {
+            canvasW = window.innerWidth;
+            canvasH = window.innerHeight;
+            canvas.width = canvasW;
+            canvas.height = canvasH;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // ==============================
+        // Character Properties
+        // ==============================
+        const boy = {
+            x: canvasW / 2 - 80,
+            y: canvasH / 2 + 50,
+            armAngle: -0.3,
+            targetArmAngle: -0.3,
+            color: '#4a90d9',
+            name: 'Boy'
+        };
+
+        const girl = {
+            x: canvasW / 2 + 80,
+            y: canvasH / 2 + 50,
+            armAngle: 0.3,
+            targetArmAngle: 0.3,
+            color: '#ff6699',
+            name: 'Girl'
+        };
+
+        // ==============================
+        // Animation State Machine
+        // ==============================
+        let state = 'approaching'; // 'approaching' | 'hugging' | 'done'
+        let progress = 0;
+        let isAnimating = true;
+        const ANIMATION_SPEED = 0.008;
+
+        // ==============================
+        // Draw a stick person
+        // ==============================
+        function drawPerson(ctx, x, y, color, armAngle, isBoy) {
+            const scale = Math.min(canvasW, canvasH) / 600;
+            const headR = 22 * scale;
+            const bodyLen = 55 * scale;
+            const armLen = 40 * scale;
+            const legLen = 50 * scale;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4 * scale;
+            ctx.lineCap = 'round';
+
+            // Head
+            ctx.beginPath();
+            ctx.arc(0, -bodyLen - headR, headR, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.globalAlpha = 0.3;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.stroke();
+
+            // Hair (boy short, girl long)
+            ctx.beginPath();
+            if (isBoy) {
+                ctx.arc(0, -bodyLen - headR, headR + 2, Math.PI, 0);
+                ctx.stroke();
+            } else {
+                // Girl hair - ponytail
+                ctx.beginPath();
+                ctx.moveTo(-headR, -bodyLen - headR * 0.8);
+                ctx.quadraticCurveTo(-headR * 1.5, -bodyLen - headR * 0.3, -headR * 0.3, -bodyLen + 5);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(headR, -bodyLen - headR * 0.8);
+                ctx.quadraticCurveTo(headR * 1.5, -bodyLen - headR * 0.3, headR * 0.3, -bodyLen + 5);
+                ctx.stroke();
+            }
+
+            // Eyes
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(-6 * scale, -bodyLen - headR - 2 * scale, 4 * scale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(6 * scale, -bodyLen - headR - 2 * scale, 4 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#333';
+            ctx.beginPath();
+            ctx.arc(-6 * scale, -bodyLen - headR - 2 * scale, 2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(6 * scale, -bodyLen - headR - 2 * scale, 2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Smile
+            ctx.beginPath();
+            ctx.arc(0, -bodyLen - headR + 5 * scale, 7 * scale, 0.1, Math.PI - 0.1);
+            ctx.stroke();
+
+            // Body
+            ctx.beginPath();
+            ctx.moveTo(0, -bodyLen + headR * 0.5);
+            ctx.lineTo(0, 0);
+            ctx.stroke();
+
+            // Arms
+            ctx.beginPath();
+            ctx.moveTo(0, -bodyLen * 0.6);
+            ctx.lineTo(Math.cos(armAngle) * armLen, Math.sin(armAngle) * armLen - bodyLen * 0.4);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, -bodyLen * 0.6);
+            ctx.lineTo(Math.cos(Math.PI - armAngle) * armLen, Math.sin(armAngle) * armLen - bodyLen * 0.4);
+            ctx.stroke();
+
+            // Legs
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-15 * scale, legLen);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(15 * scale, legLen);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // ==============================
+        // Draw floating hearts between them
+        // ==============================
+        let floatingCoupleHearts = [];
+
+        function createCoupleHearts() {
+            for (let i = 0; i < 20; i++) {
+                floatingCoupleHearts.push({
+                    x: (boy.x + girl.x) / 2 + (Math.random() - 0.5) * 100,
+                    y: (boy.y + girl.y) / 2 - 60 + (Math.random() - 0.5) * 80,
+                    size: Math.random() * 15 + 10,
+                    speed: Math.random() * 1.5 + 0.5,
+                    opacity: Math.random() * 0.7 + 0.3,
+                    drift: (Math.random() - 0.5) * 0.5
+                });
+            }
+        }
+
+        function drawCoupleHearts(ctx) {
+            for (let i = 0; i < floatingCoupleHearts.length; i++) {
+                const h = floatingCoupleHearts[i];
+                h.y -= h.speed;
+                h.x += Math.sin(h.y * 0.02) * h.drift;
+                h.opacity -= 0.003;
+                
+                if (h.opacity <= 0) {
+                    h.y = (boy.y + girl.y) / 2 - 60 + (Math.random() - 0.5) * 40;
+                    h.x = (boy.x + girl.x) / 2 + (Math.random() - 0.5) * 80;
+                    h.opacity = Math.random() * 0.7 + 0.3;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = h.opacity;
+                ctx.fillStyle = '#ff3366';
+                ctx.font = `${h.size}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.fillText('❤', h.x, h.y);
+                ctx.restore();
+            }
+        }
+
+        // ==============================
+        // Main Animation Loop
+        // ==============================
+        function animate() {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+
+            if (isAnimating) {
+                // State machine
+                if (state === 'approaching') {
+                    progress += ANIMATION_SPEED;
+                    if (progress >= 1) {
+                        progress = 1;
+                        state = 'hugging';
+                        createCoupleHearts();
+                    }
+
+                    // Move characters toward each other
+                    boy.x = (canvasW / 2 - 80) + (canvasW / 2 - (canvasW / 2 - 80)) * easeInOut(progress);
+                    girl.x = (canvasW / 2 + 80) - ((canvasW / 2 + 80) - canvasW / 2) * easeInOut(progress);
+
+                    // Arms start going up
+                    boy.armAngle = -0.3 + (Math.PI * 0.15) * progress;
+                    girl.armAngle = 0.3 - (Math.PI * 0.15) * progress;
+
+                } else if (state === 'hugging') {
+                    progress += ANIMATION_SPEED * 0.8;
+                    
+                    // Arms wrap around
+                    boy.armAngle = -0.3 + Math.PI * 0.25;
+                    girl.armAngle = 0.3 - Math.PI * 0.25;
+
+                    // Slight squeeze animation
+                    const squeeze = Math.sin(progress * 8) * 3;
+                    boy.x = canvasW / 2 - 5 + squeeze;
+                    girl.x = canvasW / 2 + 5 - squeeze;
+
+                    if (progress >= 3) {
+                        state = 'done';
+                        isAnimating = false;
+                    }
+
+                    // Draw couple hearts during hug
+                    drawCoupleHearts(ctx);
+                }
+            }
+
+            // Draw characters
+            if (isAnimating || state === 'done') {
+                drawPerson(ctx, boy.x, boy.y, boy.color, boy.armAngle, true);
+                drawPerson(ctx, girl.x, girl.y, girl.color, girl.armAngle, false);
+            }
+
+            // If done, draw final hugging position with hearts
+            if (state === 'done') {
+                // Keep drawing hearts slowly
+                drawCoupleHearts(ctx);
+                
+                // Draw a big heart at the end
+                ctx.save();
+                ctx.globalAlpha = 0.6 + Math.sin(Date.now() * 0.003) * 0.2;
+                ctx.fillStyle = '#ff3366';
+                ctx.font = '60px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('❤️', (boy.x + girl.x) / 2, boy.y - 100);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function easeInOut(t) {
+            return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        }
+
+        // ==============================
+        // Adjust positions on resize
+        // ==============================
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            if (state === 'done') {
+                boy.x = canvasW / 2 - 5;
+                boy.y = canvasH / 2 + 50;
+                girl.x = canvasW / 2 + 5;
+                girl.y = canvasH / 2 + 50;
+            } else {
+                boy.x = canvasW / 2 - 80;
+                boy.y = canvasH / 2 + 50;
+                girl.x = canvasW / 2 + 80;
+                girl.y = canvasH / 2 + 50;
+                progress = 0;
+            }
+        });
+
+        // ==============================
+        // Floating Hearts
+        // ==============================
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const symbols = ['❤', '💖', '💕', '💗', '💓'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'small-heart';
+                heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.bottom = '0';
+                heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 6000);
+            }, 300);
+        }
+
+        // ==============================
+        // Start
+        // ==============================
+        animate();
+        createFloatingHearts();
+    </script>
+
+</body>
+</html>
